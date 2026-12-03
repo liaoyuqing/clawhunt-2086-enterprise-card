@@ -1,0 +1,19 @@
+# enterprise-card AC state log
+# fixed fields: AC | state item | expected | measured | evidence file
+# produced from the real jest run and devtools screenshots, 2026-12-03
+
+AC1 | no-logo avatar | colour block shows first char, no <image> | avatar-block present, text "北", no logo node | tests/component.test.ts:no logo renders a colour block
+AC1 | tag count == 3 | no +N counter, 3 tags | 3 tags, no .ecard__tag-more | tests/component.test.ts:three tags show no overflow
+AC1 | tag count == 4 | 3 tags + "+1" | 3 tags, more node text "+1" | tests/component.test.ts:four tags show +1
+AC1 | tag count == 6 | 3 tags + "+3" | 3 tags, more node text "+3" | tests/component.test.ts:six tags show +3
+AC1 | clickable == true | tap fires once with detail.id | 1 call, name=tap, id=ent-1001 | tests/component.test.ts:clickable=true fires tap
+AC1 | clickable == false | tap never fires | 0 calls | tests/component.test.ts:clickable=false never fires
+AC1 | size switch | normal vs compact class names | ecard--normal / ecard--compact | tests/component.test.ts:size class names
+AC1 | same id colour | identical background twice | equal backgroundColor | tests/component.test.ts:same id same colour
+AC2 | phone in input | never rendered | html+attrs exclude 13800001111 | tests/component.test.ts:phone and email never rendered
+AC2 | email in input | never rendered | html+attrs exclude secret mailbox | tests/component.test.ts:phone and email never rendered
+AC2 | whitelist viewModel | phone/email/wechat/contact dropped | keys absent, JSON excludes values | tests/logic.test.ts:only approved fields leave builder
+AC3 | normal screenshot | non-blank, 4 fictional firms, 441x951 | normal.png 66723 bytes | docs/screenshots/normal.png
+AC3 | compact screenshot | non-blank, 4 fictional firms, 441x951 | compact.png 63568 bytes | docs/screenshots/compact.png
+
+jest summary (clean rerun): Test Suites 2 passed / Tests 23 passed / 23 total

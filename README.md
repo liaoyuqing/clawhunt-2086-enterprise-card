@@ -22,6 +22,7 @@ tests/
 docs/
   screenshots/       normal.png / compact.png 模拟器实拍
   checks/shots.log   截图字节数与复现说明
+  checks/ac-states.log  AC 逐条状态-期望-实测对照
 ```
 
 ## 组件属性（props）
