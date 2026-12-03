@@ -34,7 +34,8 @@ Component({
       if (!vm || vm.clickable === false) {
         return;
       }
-      this.triggerEvent('tap', { id: vm.id });
+      // 事件名按需求固定为 tap；显式声明 bubbles 冒泡、composed=false（不跨组件边界穿透）。
+      this.triggerEvent('tap', { id: vm.id }, { bubbles: true, composed: false });
     },
   },
 });

@@ -149,6 +149,25 @@ describe('enterprise-card render', () => {
     expect(attrs).not.toContain('secret@example.com');
   });
 
+  test('tap event declares explicit options (bubbles/composed) (AC1)', async () => {
+    const comp = mount();
+    comp.setData({ enterprise: { id: 'ent-1001', name: '北辰智造' }, clickable: true });
+    const root = comp.querySelector('.ecard');
+    const calls: any[] = [];
+    const orig = comp.instance.triggerEvent.bind(comp.instance);
+    comp.instance.triggerEvent = (name: string, detail: any, options: any, ...rest: any[]) => {
+      calls.push({ name, detail, options });
+      return orig(name, detail, options, ...rest);
+    };
+    tap(root);
+    await settle();
+    expect(calls.length).toBe(1);
+    expect(calls[0].name).toBe('tap');
+    expect(calls[0].detail.id).toBe('ent-1001');
+    // third argument must be an explicit options object declaring bubbling but not cross-boundary composition
+    expect(calls[0].options).toEqual({ bubbles: true, composed: false });
+  });
+
   test('long short_name is ellipsis-clipped by wxss but full text stays in the node', () => {
     const comp = mount();
     comp.setData({ enterprise: { id: 'ent-long', name: '超长企业名称用于验证单行省略效果', short_name: '超长企业名称用于验证单行省略效果' } });

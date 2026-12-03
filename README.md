@@ -31,14 +31,14 @@ docs/
 | --- | --- | --- | --- |
 | `enterprise` | Object | `{}` | 企业数据，见下表字段。**只读取白名单字段**，phone/email 等一律忽略。 |
 | `size` | `'normal' | 'compact'` | `'normal'` | 尺寸。compact 用于地图底部弹层与首页推荐位。 |
-| `clickable` | Boolean | `true` | 为 true 时点击触发 `tap` 事件并携带 `detail.id`。 |
+| `clickable` | Boolean | `true` | 为 true 时点击触发 `tap` 事件并携带 `detail.id`；事件显式声明 `{ bubbles: true, composed: false }`。 |
 
 `enterprise` 允许字段：`id`、`name`、`short_name`、`logo_url`、`industry_tags`、`street_name`、`member_level`、`resource_count`、`verified`。
 上游即使误传 `phone` / `mobile` / `email` / `wechat` / `contact`，组件也不会读取或渲染（见 `logic.ts` 的 `buildViewModel` 白名单拷贝）。
 
 ## 事件
 
-- `tap`：`clickable === true` 时点击卡片触发，`event.detail = { id }`。`clickable === false` 时不触发。
+- `tap`：`clickable === true` 时点击卡片触发，`event.detail = { id }`。触发时显式声明事件参数 `{ bubbles: true, composed: false }`：可冒泡但不可跨组件边界穿透；`clickable === false` 时不触发。
 
 ## 展示规则
 
