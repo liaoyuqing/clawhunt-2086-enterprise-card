@@ -31,14 +31,14 @@ docs/
 | --- | --- | --- | --- |
 | `enterprise` | Object | `{}` | 企业数据，见下表字段。**只读取白名单字段**，phone/email 等一律忽略。 |
 | `size` | `'normal' | 'compact'` | `'normal'` | 尺寸。compact 用于地图底部弹层与首页推荐位。 |
-| `clickable` | Boolean | `true` | 为 true 时点击触发 `tap` 事件并携带 `detail.id`；事件显式声明 `{ bubbles: true, composed: false }`。 |
+| `clickable` | Boolean | `false` | 可选，默认 **false**（遵循小程序 Boolean 属性默认值）；仅当显式传入 true 时才触发 `tap` 并携带 `detail.id`，事件显式声明 `{ bubbles: true, composed: false }`。 |
 
 `enterprise` 允许字段：`id`、`name`、`short_name`、`logo_url`、`industry_tags`、`street_name`、`member_level`、`resource_count`、`verified`。
 上游即使误传 `phone` / `mobile` / `email` / `wechat` / `contact`，组件也不会读取或渲染（见 `logic.ts` 的 `buildViewModel` 白名单拷贝）。
 
 ## 事件
 
-- `tap`：`clickable === true` 时点击卡片触发，`event.detail = { id }`。触发时显式声明事件参数 `{ bubbles: true, composed: false }`：可冒泡但不可跨组件边界穿透；`clickable === false` 时不触发。
+- `tap`：仅当 `clickable === true` 时点击卡片触发（未传或为 false 一律不触发），`event.detail = { id }`。触发时显式声明事件参数 `{ bubbles: true, composed: false }`：可冒泡但不可跨组件边界穿透。
 
 ## 展示规则
 
@@ -56,8 +56,9 @@ npm test               # jest --runInBand，运行全部单元测试
 npm run typecheck      # tsc --noEmit，类型检查
 ```
 
-单元测试用 `miniprogram-simulate` 在 jsdom 下渲染真实 WXML，覆盖色块头像、标签 +N、clickable 开关、
-size 类名、同 id 同色、以及 phone/email 永不出现在文本与属性中。
+单元测试用 `miniprogram-simulate` 在 jsdom 下渲染真实 WXML，共 25 条，覆盖色块头像、标签 +N、
+clickable 三种取值（true 触发 / false 不触发 / 未传按默认 false 不触发）、size 类名、同 id 同色、
+以及 phone/email 永不出现在文本与属性中。
 
 ## 截图复现
 

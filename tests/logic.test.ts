@@ -91,10 +91,10 @@ describe('buildViewModel whitelist (AC2 core)', () => {
     expect(serialized).not.toContain('wechat-secret');
   });
 
-  test('defaults size to normal and clickable to true', () => {
+  test('defaults size to normal and clickable to false', () => {
     const vm = buildViewModel({ id: 'x', name: '示例' }, undefined, undefined);
     expect(vm.size).toBe('normal');
-    expect(vm.clickable).toBe(true);
+    expect(vm.clickable).toBe(false);
   });
 
   test('empty / null enterprise is safe', () => {

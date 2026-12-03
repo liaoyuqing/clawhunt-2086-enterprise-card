@@ -105,6 +105,22 @@ describe('enterprise-card render', () => {
     expect(calls.length).toBe(0);
   });
 
+  test('omitted clickable does not fire tap (property default is false) (AC1)', async () => {
+    const comp = mount();
+    // Do not pass clickable at all: the declared property default (false) must apply.
+    comp.setData({ enterprise: { id: 'ent-1001', name: '北辰智造' } });
+    const root = comp.querySelector('.ecard');
+    const calls: any[] = [];
+    const orig = comp.instance.triggerEvent.bind(comp.instance);
+    comp.instance.triggerEvent = (name: string, detail: any, ...rest: any[]) => {
+      calls.push({ name, detail });
+      return orig(name, detail, ...rest);
+    };
+    tap(root);
+    await settle();
+    expect(calls.length).toBe(0);
+  });
+
   test('normal and compact render different size class names (AC1)', () => {
     const comp = mount();
     comp.setData({ enterprise: { id: 'ent-1001', name: '北辰智造' }, size: 'normal' });

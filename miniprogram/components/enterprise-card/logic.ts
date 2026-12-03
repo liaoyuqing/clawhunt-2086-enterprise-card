@@ -89,7 +89,7 @@ export function buildViewModel(
   return {
     id,
     size: size === 'compact' ? 'compact' : 'normal',
-    clickable: clickable !== false,
+    clickable: clickable === true,
     shortName,
     initial: initialOf(shortName || (typeof e.name === 'string' ? e.name : '')),
     hasLogo: logoUrl.length > 0,

@@ -12,12 +12,12 @@ Component({
     },
     clickable: {
       type: Boolean,
-      value: true,
+      value: false,
     },
   },
 
   data: {
-    vm: buildViewModel({}, 'normal', true),
+    vm: buildViewModel({}, 'normal', false),
   },
 
   observers: {
@@ -28,6 +28,7 @@ Component({
     },
   },
 
+  // clickable 默认 false：遵循小程序 Boolean 属性平台默认值；仅显式传 true 时才触发 tap。
   methods: {
     onCardTap(): void {
       const vm = this.data.vm;

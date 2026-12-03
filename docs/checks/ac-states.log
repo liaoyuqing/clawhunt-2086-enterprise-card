@@ -8,6 +8,8 @@ AC1 | tag count == 4 | 3 tags + "+1" | 3 tags, more node text "+1" | tests/compo
 AC1 | tag count == 6 | 3 tags + "+3" | 3 tags, more node text "+3" | tests/component.test.ts:six tags show +3
 AC1 | clickable == true | tap fires once with detail.id | 1 call, name=tap, id=ent-1001 | tests/component.test.ts:clickable=true fires tap
 AC1 | clickable == false | tap never fires | 0 calls | tests/component.test.ts:clickable=false never fires
+AC1 | clickable omitted | tap never fires (property default false) | 0 calls | tests/component.test.ts:omitted clickable does not fire tap
+AC1 | tap event options | third arg bubbles/composed declared | { bubbles: true, composed: false } | tests/component.test.ts:tap event declares explicit options
 AC1 | size switch | normal vs compact class names | ecard--normal / ecard--compact | tests/component.test.ts:size class names
 AC1 | same id colour | identical background twice | equal backgroundColor | tests/component.test.ts:same id same colour
 AC2 | phone in input | never rendered | html+attrs exclude 13800001111 | tests/component.test.ts:phone and email never rendered
@@ -16,4 +18,4 @@ AC2 | whitelist viewModel | phone/email/wechat/contact dropped | keys absent, JS
 AC3 | normal screenshot | non-blank, 4 fictional firms, 441x951 | normal.png 66723 bytes | docs/screenshots/normal.png
 AC3 | compact screenshot | non-blank, 4 fictional firms, 441x951 | compact.png 63568 bytes | docs/screenshots/compact.png
 
-jest summary (clean rerun): Test Suites 2 passed / Tests 23 passed / 23 total
+jest summary (clean rerun): Test Suites 2 passed / Tests 25 passed / 25 total
