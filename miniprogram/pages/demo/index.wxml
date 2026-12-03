@@ -1,0 +1,15 @@
+<view class="demo">
+  <view class="demo__title">企业卡片 · {{size === 'compact' ? '紧凑尺寸' : '标准尺寸'}}</view>
+  <view class="demo__hint">虚构演示数据 · 共 {{enterprises.length}} 家企业</view>
+  <view class="demo__list demo__list--{{size}}">
+    <enterprise-card
+      wx:for="{{enterprises}}"
+      wx:key="id"
+      enterprise="{{item}}"
+      size="{{size}}"
+      clickable="{{true}}"
+      bind:tap="onCardTap"
+    />
+  </view>
+  <view wx:if="{{tappedId}}" class="demo__tapped">最近点击：{{tappedId}}</view>
+</view>

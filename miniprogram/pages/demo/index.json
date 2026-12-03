@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "企业卡片组件",
+  "usingComponents": {
+    "enterprise-card": "/components/enterprise-card/index"
+  }
+}

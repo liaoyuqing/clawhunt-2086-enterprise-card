@@ -1,0 +1,35 @@
+<view class="ecard ecard--{{vm.size}}" bindtap="onCardTap">
+  <view class="ecard__avatar">
+    <image
+      wx:if="{{vm.hasLogo}}"
+      class="ecard__logo"
+      src="{{vm.logoUrl}}"
+      mode="aspectFill"
+      lazy-load="{{true}}"
+    />
+    <view wx:else class="ecard__avatar-block" style="background-color: {{vm.avatarColor}}">
+      <text class="ecard__avatar-text">{{vm.initial}}</text>
+    </view>
+  </view>
+
+  <view class="ecard__body">
+    <view class="ecard__title-row">
+      <text class="ecard__name">{{vm.shortName}}</text>
+      <view wx:if="{{vm.verified}}" class="ecard__verified">已认证</view>
+    </view>
+
+    <view class="ecard__tags">
+      <text class="ecard__tag" wx:for="{{vm.tags}}" wx:key="*this">{{item}}</text>
+      <text wx:if="{{vm.overflow > 0}}" class="ecard__tag-more">+{{vm.overflow}}</text>
+    </view>
+
+    <view class="ecard__meta">
+      <text class="ecard__street">{{vm.streetName}}</text>
+      <text wx:if="{{vm.memberLevel}}" class="ecard__level">{{vm.memberLevel}}</text>
+    </view>
+
+    <view class="ecard__foot">
+      <text class="ecard__resources">在架资源 {{vm.resourceCount}} 条</text>
+    </view>
+  </view>
+</view>

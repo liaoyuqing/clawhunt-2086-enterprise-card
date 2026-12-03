@@ -1,0 +1,12 @@
+screenshot evidence log (WeChat DevTools simulator, dsh-1)
+project: C:\tmp\v2086
+page: pages/demo/index
+library baseline: 3.5.5, simulator viewport 441x951 px
+
+normal.png   size=66723 bytes  query=size=normal   image=441x951  data=4 fictional enterprises
+compact.png  size=63568 bytes  query=size=compact  image=441x951  data=4 fictional enterprises
+
+both files are real simulator captures (PNG, optimize=false), not placeholder images.
+demo enterprises: 北辰智造 / 澜图数据(logo) / 合序物流 / 云栖生物 (all fictional).
+no phone / email / wechat fields present in any demo record.
+console error grep after page open: empty (no errors).

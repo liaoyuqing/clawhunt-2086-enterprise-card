@@ -1,0 +1,31 @@
+.demo {
+  padding: 24rpx;
+}
+
+.demo__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1d2129;
+}
+
+.demo__hint {
+  margin: 8rpx 0 20rpx;
+  font-size: 22rpx;
+  color: #86909c;
+}
+
+.demo__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.demo__list--compact {
+  gap: 12rpx;
+}
+
+.demo__tapped {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  color: #3b6fe0;
+}
